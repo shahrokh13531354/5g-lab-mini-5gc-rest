@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>UE Dashboard</title></head>
+<body style="font-family: Arial; max-width: 900px; margin: 30px auto;">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>UE Dashboard</h2>
+    <form method="post" action="/ui/logout">
+      <button type="submit">Logout</button>
+    </form>
+  </div>
+
+  <p>Logged in as: <b>{{ user }}</b></p>
+
+  {% if msg %}
+    <div style="background:#fff3cd; border:1px solid #ffeeba; padding:10px; border-radius:6px; margin:10px 0;">
+      {{ msg }}
+    </div>
+  {% endif %}
+
+  <h3>1) Registration</h3>
+  <form method="post" action="/ui/register" style="display:flex; gap:10px; flex-wrap:wrap;">
+    <input name="supi" placeholder="supi (e.g. imsi-001010000000001)" style="flex:2; padding:8px;" required />
+    <input name="dnn" value="internet" style="flex:1; padding:8px;" />
+    <input name="snssai" value="1-010203" style="flex:1; padding:8px;" />
+    <button type="submit" style="padding:8px 14px;">Register</button>
+  </form>
+
+  <h3 style="margin-top:22px;">2) Actions</h3>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <form method="post" action="/ui/service-request">
+      <button type="submit" {% if not reg %}disabled{% endif %}>Service Request</button>
+    </form>
+    <form method="post" action="/ui/browse">
+      <button type="submit" {% if not reg %}disabled{% endif %}>Browse (Requires PDU ACTIVE)</button>
+    </form>
+    <form method="post" action="/ui/pdu-close">
+      <button type="submit" {% if not reg %}disabled{% endif %}>PDU Close</button>
+    </form>
+    <a href="/ui/page" style="align-self:center;">View Last Page</a>
+  </div>
+
+  <h3 style="margin-top:22px;">3) QoS Change / PDU Modify</h3>
+  <form method="post" action="/ui/qos-change" style="display:flex; gap:10px; flex-wrap:wrap;">
+    <input name="five_qi" type="number" value="9" style="padding:8px; width:110px;" />
+    <input name="max_ul_mbps" type="number" value="50" style="padding:8px; width:140px;" />
+    <input name="max_dl_mbps" type="number" value="100" style="padding:8px; width:140px;" />
+    <button type="submit" {% if not reg %}disabled{% endif %}>Apply QoS</button>
+  </form>
+  <p style="color:#666; margin-top:6px;">
+    Fields: 5QI, Max UL Mbps, Max DL Mbps (simulated).
+  </p>
+
+  <h3 style="margin-top:22px;">Session State</h3>
+  <pre style="background:#f4f4f4; padding:12px; border-radius:6px; overflow:auto;">{{ reg }}</pre>
+
+  <h3>Traffic Counter</h3>
+  <p>Total simulated bytes downloaded: <b>{{ bytes }}</b></p>
+</body>
+</html>

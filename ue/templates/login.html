@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>UE Login</title></head>
+<body style="font-family: Arial; max-width: 520px; margin: 40px auto;">
+  <h2>UE Simulator - Login</h2>
+  {% if error %}
+    <p style="color: red;">{{ error }}</p>
+  {% endif %}
+  <form method="post" action="/ui/login">
+    <label>Username</label><br/>
+    <input name="username" style="width:100%; padding:8px;" /><br/><br/>
+    <label>Password</label><br/>
+    <input name="password" type="password" style="width:100%; padding:8px;" /><br/><br/>
+    <button type="submit" style="padding:10px 14px;">Login</button>
+  </form>
+  <p style="color:#666; margin-top:18px;">
+    Demo creds: user <b>shah</b>, pass <b>1234</b> (change via UE_USER/UE_PASS env vars).
+  </p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>UE Browse</title></head>
+<body style="font-family: Arial; max-width: 840px; margin: 30px auto;">
+  <h2>Simulated Browsing</h2>
+  <p>User: <b>{{ user }}</b></p>
+  <p>Total bytes: <b>{{ bytes }}</b></p>
+
+  {% if page %}
+    <h3>{{ page.title }}</h3>
+    <p><i>{{ page.time }}</i></p>
+    <p>{{ page.content }}</p>
+  {% else %}
+    <p style="color:#666;">No page fetched yet. Go back and click “Browse”.</p>
+  {% endif %}
+
+  <p><a href="/ui/dashboard">Back to Dashboard</a></p>
+</body>
+</html>

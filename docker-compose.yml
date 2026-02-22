@@ -1,0 +1,50 @@
+services:
+  udm:
+    build: .
+    command: ["uvicorn", "udm.app:app", "--host", "0.0.0.0", "--port", "5005"]
+    ports: ["5005:5005"]
+
+  pcf:
+    build: .
+    command: ["uvicorn", "pcf.app:app", "--host", "0.0.0.0", "--port", "5006"]
+    ports: ["5006:5006"]
+
+  upf:
+    build: .
+    command: ["uvicorn", "upf.app:app", "--host", "0.0.0.0", "--port", "5004"]
+    ports: ["5004:5004"]
+
+  smf:
+    build: .
+    environment:
+      UPF_URL: "http://upf:5004"
+    command: ["uvicorn", "smf.app:app", "--host", "0.0.0.0", "--port", "5003"]
+    ports: ["5003:5003"]
+    depends_on: [upf]
+
+  amf:
+    build: .
+    environment:
+      UDM_URL: "http://udm:5005"
+      PCF_URL: "http://pcf:5006"
+      SMF_URL: "http://smf:5003"
+    command: ["uvicorn", "amf.app:app", "--host", "0.0.0.0", "--port", "5002"]
+    ports: ["5002:5002"]
+    depends_on: [udm, pcf, smf]
+
+  internet:
+    build: .
+    command: ["uvicorn", "internet.app:app", "--host", "0.0.0.0", "--port", "5010"]
+    ports: ["5010:5010"]
+
+  ue:
+    build: .
+    environment:
+      AMF_URL: "http://amf:5002"
+      SMF_URL: "http://smf:5003"
+      INTERNET_URL: "http://internet:5010"
+      UE_USER: "shah"
+      UE_PASS: "1234"
+    command: ["uvicorn", "ue.app:app", "--host", "0.0.0.0", "--port", "5001"]
+    ports: ["5001:5001"]
+    depends_on: [amf, internet]
