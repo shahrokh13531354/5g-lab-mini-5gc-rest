@@ -1,3 +1,4 @@
+Author: Shahrokh Babaei Omalie 2026-02-22
 # 5g-lab-mini-5gc-rest
 
 A **Wireshark-friendly (HTTP/1.1, no TLS)** learning lab that simulates 5G SBA-style NFs using small REST microservices.
@@ -81,16 +82,3 @@ Common endpoint filters:
 - PDU modify: `http.request.uri contains "/modify"`
 - PDU close: `http.request.method=="DELETE"`
 
-## Push to GitHub
-From the repo folder:
-```powershell
-git init
-git add .
-git commit -m "5g-lab-mini-5gc-rest: initial commit"
-git branch -M main
-git remote add origin https://github.com/<you>/5g-lab-mini-5gc-rest.git
-git push -u origin main
-```
-
----
-Made for learning REST + Wireshark filters in a 5G-flavored lab.
